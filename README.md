@@ -6,6 +6,8 @@ If the request is ambiguous (*"Engineer, Texas"*), the agent **pauses**, asks 1â
 
 Design rationale and honest failure modes: **[WRITEUP.md](WRITEUP.md)**
 
+**Live demo:** https://talent-scout-agent-s.streamlit.app/ (protected by an access code to save API quota; the code is shared with reviewers. If the app is asleep, click "wake up" and wait about 30 seconds.)
+
 ## How it works
 
 ```mermaid
