@@ -8,3 +8,4 @@ __pycache__/
 *.db
 .DS_Store
 *.pdf
+.streamlit/secrets.toml

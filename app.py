@@ -7,7 +7,9 @@ checkpointer, keyed by thread_id; the UI only has to remember the thread_id.
 """
 from __future__ import annotations
 
+import hmac
 import json
+import os
 
 import streamlit as st
 
@@ -30,6 +32,19 @@ ss.setdefault("log", [])
 
 st.title("🔎 Talent Market Scout")
 st.caption("Hiring request → clarifying questions (if needed) → live Adzuna postings → evidence-backed market brief")
+
+# Optional access code for the public deployment: the agent spends the owner's API quota,
+# so strangers with the link should not be able to run it. Unset locally = no gate.
+# (On Streamlit Cloud, root-level secrets are also exposed as environment variables.)
+_code = os.getenv("APP_PASSCODE")
+if _code and not ss.get("authed"):
+    entered = st.text_input("Access code", type="password", help="Ask the owner for the access code.")
+    if entered and hmac.compare_digest(entered, _code):
+        ss.authed = True
+        st.rerun()
+    if entered:
+        st.error("Wrong access code.")
+    st.stop()
 
 with st.sidebar:
     st.subheader("New request")

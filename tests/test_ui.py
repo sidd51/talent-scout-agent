@@ -25,3 +25,14 @@ def test_ui_handles_clarify_pause(monkeypatch):
     assert not at.exception
     assert any(m.label == "Relevant postings" for m in at.metric)  # brief rendered
     assert "Talent Market Brief" in at.markdown[-1].value or any("Talent Market Brief" in m.value for m in at.markdown)
+
+
+def test_ui_access_code_gate(monkeypatch):
+    monkeypatch.setenv("APP_PASSCODE", "secret123")
+    path = str(__import__("pathlib").Path(__file__).parent.parent / "app.py")
+    at = AppTest.from_file(path, default_timeout=30).run()
+    assert len(at.sidebar.text_input) == 0                     # app hidden behind the gate
+    at.text_input[0].input("wrong").run()
+    assert any("Wrong" in e.value for e in at.error)
+    at.text_input[0].input("secret123").run()
+    assert len(at.sidebar.text_input) > 0                      # unlocked
