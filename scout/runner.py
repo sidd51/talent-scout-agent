@@ -19,7 +19,8 @@ MEMORY_DB = Path(__file__).resolve().parent.parent / ".scout_memory.sqlite"
 def make_app():
     """Checkpointer = short-term memory of ONE run (thread), so a paused run can resume.
     Store = long-term memory ACROSS runs (user preferences), persisted in SQLite."""
-    conn = sqlite3.connect(MEMORY_DB, check_same_thread=False)
+    # isolation_level=None = autocommit: SqliteStore manages its own transactions
+    conn = sqlite3.connect(MEMORY_DB, check_same_thread=False, isolation_level=None)
     store = SqliteStore(conn)
     store.setup()
     return build_graph(checkpointer=InMemorySaver(), store=store)
