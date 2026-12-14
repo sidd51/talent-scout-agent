@@ -31,7 +31,7 @@ graph TD
 Python 3.10+.
 
 ```bash
-git clone https://github.com/<you>/talent-scout-agent.git && cd talent-scout-agent
+git clone https://github.com/sidd51/talent-scout-agent.git && cd talent-scout-agent
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
