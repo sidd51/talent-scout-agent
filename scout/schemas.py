@@ -2,10 +2,8 @@
 
 Two families:
 1. LLM output schemas (ClarityAssessment, SearchPlan, BatchAnalysis, BriefDraft): what we
-   ask the model to fill in via `with_structured_output`. Field descriptions are part of
-   the prompt: the model sees them as the JSON schema.
-2. Final output (MarketStats, MarketBrief): assembled in Python. Every number in these
-   comes from code over real postings, never from the model.
+   ask the model to fill in via `with_structured_output`. 
+2. Final output (MarketStats, MarketBrief): assembled in Python. 
 """
 from __future__ import annotations
 
