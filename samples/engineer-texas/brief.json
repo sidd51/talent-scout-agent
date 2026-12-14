@@ -1,0 +1,407 @@
+{
+  "role": "Software Engineer",
+  "location": "Texas",
+  "generated_at": "2026-12-14 06:21 UTC",
+  "summary": "The Texas software engineer market shows strong hiring velocity with 393 postings found across 138 employers, though pay transparency is low at 15%. Note that data reflects a sampled analysis of 300 postings out of 393 unique finds across the state.",
+  "insights": [
+    {
+      "dimension": "demand",
+      "statement": "Demand is heavily driven by top volume employers like Elastic with 25 postings and Capital One with 24 postings out of 299 relevant postings.",
+      "n_postings": 299,
+      "confidence": "High",
+      "confidence_reason": "based on 299 of 299 postings (>= 30)"
+    },
+    {
+      "dimension": "demand",
+      "statement": "Hiring momentum is rapid, with 44% of postings appearing in the last 7 days out of 393 total unique postings found.",
+      "n_postings": 299,
+      "confidence": "High",
+      "confidence_reason": "based on 299 of 299 postings (>= 30)"
+    },
+    {
+      "dimension": "compensation",
+      "statement": "The pay picture is thin with only 45 postings disclosing salary out of 299 relevant postings, showing a median annual salary of $136,200.",
+      "n_postings": 45,
+      "confidence": "High",
+      "confidence_reason": "based on 45 of 299 postings (>= 30)"
+    },
+    {
+      "dimension": "compensation",
+      "statement": "Disclosed salaries range from a 25th percentile of $119,600 to a 75th percentile of $171,000 across 45 disclosing postings.",
+      "n_postings": 45,
+      "confidence": "High",
+      "confidence_reason": "based on 45 of 299 postings (>= 30)"
+    },
+    {
+      "dimension": "skills",
+      "statement": "Java is the most demanded technical skill, appearing in 38 postings out of 114 postings that mentioned any skill.",
+      "n_postings": 38,
+      "confidence": "High",
+      "confidence_reason": "based on 38 of 299 postings (>= 30)"
+    }
+  ],
+  "recommendations": {
+    "job_title": "Software Engineer",
+    "title_rationale": "Software Engineer is the exact title used for the vast majority of volume searches and employer postings in this region.",
+    "salary_band": {
+      "currency": "USD",
+      "period": "annual",
+      "low": 119600.0,
+      "mid": 136200.0,
+      "high": 171000.0,
+      "basis": "Middle 50% of 45 postings with employer-disclosed pay"
+    },
+    "top_skills": [
+      "Java",
+      "React",
+      "AWS",
+      "Spring Boot",
+      "Python",
+      "C++"
+    ]
+  },
+  "hiring_outlook": "Competitive",
+  "outlook_reason": "Many recent postings from 138 different employers are chasing the same profile across Texas.",
+  "stats": {
+    "n_fetched": 453,
+    "n_found": 393,
+    "n_unique": 300,
+    "n_relevant": 299,
+    "n_llm_analysed": 297,
+    "recency_last_7d_share": 0.438,
+    "recency_last_30d_share": 0.997,
+    "median_age_days": 9.1,
+    "top_employers": [
+      {
+        "name": "Elastic",
+        "count": 25,
+        "share": 0.084
+      },
+      {
+        "name": "Capital One",
+        "count": 24,
+        "share": 0.08
+      },
+      {
+        "name": "DataAnnotation",
+        "count": 23,
+        "share": 0.077
+      },
+      {
+        "name": "Charles Schwab",
+        "count": 9,
+        "share": 0.03
+      },
+      {
+        "name": "Apex Systems",
+        "count": 9,
+        "share": 0.03
+      },
+      {
+        "name": "Harris Corporation",
+        "count": 8,
+        "share": 0.027
+      },
+      {
+        "name": "Oracle",
+        "count": 7,
+        "share": 0.023
+      },
+      {
+        "name": "SpaceX",
+        "count": 6,
+        "share": 0.02
+      },
+      {
+        "name": "Oracle Corporation",
+        "count": 6,
+        "share": 0.02
+      },
+      {
+        "name": "Accenture",
+        "count": 6,
+        "share": 0.02
+      }
+    ],
+    "top5_employer_share": 0.301,
+    "n_employers": 138,
+    "salary": {
+      "currency": "USD",
+      "period": "annual",
+      "n_disclosed": 45,
+      "disclosure_share": 0.151,
+      "median": 136200.0,
+      "p25": 119600.0,
+      "p75": 171000.0,
+      "n_hourly_converted": 0,
+      "n_monthly_converted": 0,
+      "n_predicted_excluded": 254,
+      "n_outliers_dropped": 0
+    },
+    "top_skills": [
+      {
+        "name": "Java",
+        "count": 38,
+        "share": 0.127
+      },
+      {
+        "name": "React",
+        "count": 18,
+        "share": 0.06
+      },
+      {
+        "name": "AWS",
+        "count": 17,
+        "share": 0.057
+      },
+      {
+        "name": "Spring Boot",
+        "count": 16,
+        "share": 0.054
+      },
+      {
+        "name": "Python",
+        "count": 15,
+        "share": 0.05
+      },
+      {
+        "name": "C++",
+        "count": 14,
+        "share": 0.047
+      },
+      {
+        "name": "Angular",
+        "count": 13,
+        "share": 0.043
+      },
+      {
+        "name": ".NET",
+        "count": 12,
+        "share": 0.04
+      },
+      {
+        "name": "TypeScript",
+        "count": 10,
+        "share": 0.033
+      },
+      {
+        "name": "JavaScript",
+        "count": 9,
+        "share": 0.03
+      },
+      {
+        "name": "Node.js",
+        "count": 8,
+        "share": 0.027
+      },
+      {
+        "name": "C#",
+        "count": 8,
+        "share": 0.027
+      },
+      {
+        "name": "GCP",
+        "count": 7,
+        "share": 0.023
+      },
+      {
+        "name": "Linux",
+        "count": 6,
+        "share": 0.02
+      },
+      {
+        "name": "C",
+        "count": 6,
+        "share": 0.02
+      }
+    ],
+    "n_with_skills": 114,
+    "work_mode": [
+      {
+        "name": "unknown",
+        "count": 206,
+        "share": 0.689
+      },
+      {
+        "name": "remote",
+        "count": 37,
+        "share": 0.124
+      },
+      {
+        "name": "onsite",
+        "count": 33,
+        "share": 0.11
+      },
+      {
+        "name": "hybrid",
+        "count": 23,
+        "share": 0.077
+      }
+    ],
+    "seniority": [
+      {
+        "name": "unknown",
+        "count": 139,
+        "share": 0.465
+      },
+      {
+        "name": "senior",
+        "count": 88,
+        "share": 0.294
+      },
+      {
+        "name": "lead",
+        "count": 44,
+        "share": 0.147
+      },
+      {
+        "name": "entry",
+        "count": 14,
+        "share": 0.047
+      },
+      {
+        "name": "mid",
+        "count": 14,
+        "share": 0.047
+      }
+    ],
+    "sample_postings": [
+      {
+        "title": "Contract Senior .NET Software Developer",
+        "company": "Simplex",
+        "location": "Austin, Travis County",
+        "url": "https://www.adzuna.com/land/ad/6003097843?se=0M2Ni4X38RGemKADO5nr_w&v=58FBD72A867B03102ACE4DDD4F5E154265CAA180"
+      },
+      {
+        "title": "Junior Data Scientist/Junior Full-Stack Engineer – Remote",
+        "company": "SynergisticIT",
+        "location": "Austin, Travis County",
+        "url": "https://www.adzuna.com/details/6002987290"
+      },
+      {
+        "title": "Sr. Software Developer",
+        "company": "McGuireWoods",
+        "location": "Dallas, Texas",
+        "url": "https://www.adzuna.com/details/6002441847"
+      },
+      {
+        "title": "Full-stack Engineer 4 (Java, Golang, AWS) (Enterprise Platforms Technology)",
+        "company": "Capital One",
+        "location": "Plano, Collin County",
+        "url": "https://www.adzuna.com/land/ad/6002269003?se=wI62joX38RGj6o5JssM-ew&v=502A37B5AE8CFF781A5D784EA7985536C638610E"
+      },
+      {
+        "title": "Software Development Engineer – Agentic AI",
+        "company": "Trellix",
+        "location": "Frisco, Collin County",
+        "url": "https://www.adzuna.com/details/6002217878"
+      },
+      {
+        "title": "Senior Full Stack Engineer - NBA",
+        "company": "Humana",
+        "location": "Tarrytown, Travis County",
+        "url": "https://www.adzuna.com/details/6001443450"
+      },
+      {
+        "title": "Full Stack .NET Engineer",
+        "company": "Charles Schwab",
+        "location": "South Lake, Tarrant County",
+        "url": "https://www.adzuna.com/details/6001431962"
+      },
+      {
+        "title": "Full Stack Software Developer",
+        "company": "Cognizant",
+        "location": "La Marque, Galveston County",
+        "url": "https://www.adzuna.com/details/6001431117"
+      }
+    ]
+  },
+  "run_notes": {
+    "clarifications": [
+      {
+        "question": "Which kind of engineer are you looking for: software, civil, mechanical, or electrical?",
+        "answer": "Software engineer"
+      },
+      {
+        "question": "Which city or region in Texas would you like to search in, or should we search the entire state?",
+        "answer": "The whole state of Texas"
+      }
+    ],
+    "plan": {
+      "title_variants": [
+        "Software Engineer",
+        "Software Developer",
+        "Full Stack Engineer",
+        "Back End Developer"
+      ],
+      "location": "Texas",
+      "broader_location": "",
+      "country_code": "us",
+      "max_days_old": 30,
+      "target_postings": 150,
+      "rationale": "Searching for common software engineering titles in Texas to capture a broad market snapshot for general seniority levels."
+    },
+    "searches": [
+      {
+        "attempt": 1,
+        "args": {
+          "max_results": 150,
+          "title": "Software Engineer",
+          "location": "Texas",
+          "country_code": "us",
+          "max_days_old": 30
+        },
+        "returned": 150,
+        "result": "Found 1289 matching postings for 'Software Engineer' in 'Texas' (last 30 days); fetched 150."
+      },
+      {
+        "attempt": 1,
+        "args": {
+          "title": "Software Developer",
+          "location": "Texas",
+          "max_days_old": 30,
+          "max_results": 150,
+          "country_code": "us"
+        },
+        "returned": 150,
+        "result": "Found 234 matching postings for 'Software Developer' in 'Texas' (last 30 days); fetched 150."
+      },
+      {
+        "attempt": 1,
+        "args": {
+          "country_code": "us",
+          "max_days_old": 30,
+          "max_results": 150,
+          "title": "Full Stack Engineer",
+          "location": "Texas"
+        },
+        "returned": 150,
+        "result": "Found 231 matching postings for 'Full Stack Engineer' in 'Texas' (last 30 days); fetched 150."
+      },
+      {
+        "attempt": 1,
+        "args": {
+          "max_days_old": 30,
+          "country_code": "us",
+          "location": "Texas",
+          "title": "Back End Developer",
+          "max_results": 150
+        },
+        "returned": 3,
+        "result": "Found 3 matching postings for 'Back End Developer' in 'Texas' (last 30 days); fetched 3."
+      }
+    ],
+    "fetch_retries_used": 0,
+    "postings_fetched": 453,
+    "postings_analysed": 299,
+    "assumptions": [
+      "Searched across the entire state of Texas as requested.",
+      "393 unique on-title postings found; analysed an evenly spaced sample of 300 across the date range (cap for API quota and LLM cost)."
+    ],
+    "errors": [
+      "Batch 0: LLM skipped 1 postings; keyword fallback used for them.",
+      "Batch 1: LLM skipped 2 postings; keyword fallback used for them."
+    ],
+    "data_source": "Adzuna Jobs API"
+  }
+}

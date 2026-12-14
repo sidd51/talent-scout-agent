@@ -16,6 +16,7 @@ import json
 import time
 from pathlib import Path
 from typing import Optional
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import httpx
 from langchain_core.tools import tool
@@ -91,6 +92,15 @@ def fetch_page(country: str, page: int, params: dict, max_attempts: int = 4) -> 
     raise JobsAPIError(last_err)
 
 
+def _clean_url(url: str | None) -> str:
+    """Drop utm_* params: Adzuna embeds the account's app_id as utm_source in redirect URLs."""
+    if not url:
+        return ""
+    parts = urlsplit(url)
+    query = [(k, v) for k, v in parse_qsl(parts.query) if not k.startswith("utm_")]
+    return urlunsplit(parts._replace(query=urlencode(query)))
+
+
 def _slim(job: dict, country: str) -> dict:
     """Keep only the fields we use; flatten nested objects."""
     return {
@@ -106,7 +116,7 @@ def _slim(job: dict, country: str) -> dict:
         "salary_is_predicted": str(job.get("salary_is_predicted", "0")) == "1",
         "contract_time": job.get("contract_time"),
         "contract_type": job.get("contract_type"),
-        "url": job.get("redirect_url"),
+        "url": _clean_url(job.get("redirect_url")),
         "currency": CURRENCY_BY_COUNTRY.get(country, "UNKNOWN"),
     }
 

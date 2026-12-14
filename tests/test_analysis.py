@@ -17,6 +17,8 @@ def test_skill_synonyms_merge():
     assert analysis.canonical_skill("Postgres") == analysis.canonical_skill("postgresql") == "PostgreSQL"
     assert analysis.canonical_skill("PowerBI") == "Power BI"
     assert analysis.canonical_skill("MS Excel") == "Excel"
+    assert analysis.canonical_skill("business intelligence") == analysis.canonical_skill("Business Intelligence")
+    assert analysis.canonical_skill("SAS") == "SAS"
 
 
 def test_skills_counted_once_per_posting():

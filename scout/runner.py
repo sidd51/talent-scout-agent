@@ -6,12 +6,11 @@ import sqlite3
 import uuid
 from pathlib import Path
 
-from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.store.sqlite import SqliteStore
 from langgraph.types import Command
 
 from . import config
-from .graph import build_graph
+from .graph import build_graph, make_checkpointer
 
 MEMORY_DB = Path(__file__).resolve().parent.parent / ".scout_memory.sqlite"
 
@@ -23,7 +22,7 @@ def make_app():
     conn = sqlite3.connect(MEMORY_DB, check_same_thread=False, isolation_level=None)
     store = SqliteStore(conn)
     store.setup()
-    return build_graph(checkpointer=InMemorySaver(), store=store)
+    return build_graph(checkpointer=make_checkpointer(), store=store)
 
 
 def new_config(user_id: str = "default", thread_id: str | None = None) -> dict:

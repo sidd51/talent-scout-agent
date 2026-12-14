@@ -15,7 +15,7 @@ _ids = itertools.count()
 
 
 class FakeStructured:
-    def __init__(self, schema):
+    def __init__(self, schema, tier="smart"):
         self.schema = schema
 
     def invoke(self, msgs):
@@ -39,7 +39,8 @@ class FakeStructured:
             return BatchAnalysis(postings=[PostingExtraction(posting_id=i["posting_id"], relevant=True,
                                                              skills=["SQL", "Postgres"]) for i in items])
         if self.schema is BriefDraft:
-            return BriefDraft(summary="s", insights=[InsightDraft(dimension="demand", statement="x", n_postings=999)] * 3,
+            return BriefDraft(summary="s", insights=[InsightDraft(dimension="demand", statement="x", n_postings=999)] * 2
+                              + [InsightDraft(dimension="skills", statement="SQL appears in most postings", n_postings=999)],
                               recommended_title="Data Analyst", title_rationale="r",
                               top_skills_for_jd=["SQL", "Made-up Skill"], hiring_outlook="Competitive",
                               outlook_reason="r")
@@ -91,6 +92,7 @@ def test_clear_request_goes_straight_through(fake):
     assert b.recommendations.top_skills == ["SQL"]           # hallucinated skill dropped
     assert {s.name for s in b.stats.top_skills} == {"SQL", "PostgreSQL"}  # Postgres merged
     assert b.run_notes.clarifications == []
+    assert b.insights[2].n_postings == 80                     # skills claim -> SQL's own count
 
 
 def test_ambiguous_request_pauses_and_resumes(fake):

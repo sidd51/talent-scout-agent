@@ -2,13 +2,24 @@
 from __future__ import annotations
 
 from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode
 from langgraph.store.memory import InMemoryStore
 
 from . import nodes
 from .jobs_api import search_jobs
+from . import schemas
 from .state import ScoutState
+
+# The checkpointer serialises state between steps (that is how a pause survives).
+# Our Pydantic models must be explicitly allowed to be deserialised from checkpoints.
+_ALLOWED = [("scout.schemas", n) for n, o in vars(schemas).items()
+            if isinstance(o, type) and issubclass(o, schemas.BaseModel) and o.__module__ == "scout.schemas"]
+
+
+def make_checkpointer():
+    return InMemorySaver(serde=JsonPlusSerializer(allowed_msgpack_modules=_ALLOWED))
 
 
 def build_graph(checkpointer=None, store=None):
@@ -49,6 +60,6 @@ def build_graph(checkpointer=None, store=None):
     g.add_edge("write_brief", END)
 
     return g.compile(
-        checkpointer=checkpointer or InMemorySaver(),     # needed for interrupt/resume
+        checkpointer=checkpointer or make_checkpointer(),     # needed for interrupt/resume
         store=store if store is not None else InMemoryStore(),  # long-term user preferences
     )

@@ -36,7 +36,10 @@ PLAN_SYSTEM = """You plan a job-postings search on the Adzuna API for a talent-m
 Produce:
 - title_variants: 2-4 titles employers really use for this role in this country, most \
 common first. Include the plain title. If seniority is given, include it in at most one variant \
-(seniority in every title shrinks results too much). Do not add unrelated roles.
+(seniority in every title shrinks results too much).
+  Variants must be SYNONYMS for the same job, never neighbouring roles: for "Data Analyst", \
+"Analytics Analyst" or "Data Analyst II" are fine; "Business Analyst", "Data Scientist" and \
+"Data Engineer" are different jobs and would distort the market picture.
 - location: the Adzuna 'where' value. Empty string means the whole country.
 - broader_location: one level wider to fall back on (city -> state/region; state -> whole \
 country = empty string).
@@ -45,9 +48,9 @@ country = empty string).
 
 SEARCH_SYSTEM = """You gather job postings with the `search_jobs` tool for a market brief.
 Call `search_jobs` once per title variant in the plan, all in a single turn (parallel tool \
-calls). Use the plan's country_code, location and max_days_old exactly. Split the target \
-number of postings across the titles via max_results (50-150 each). Do not answer in text; \
-only make tool calls."""
+calls). Use the plan's country_code, location and max_days_old exactly. Set max_results=150 \
+for every title: the tool stops paging early when fewer postings exist, so this costs nothing \
+and avoids silently truncating the market. Do not answer in text; only make tool calls."""
 
 ANALYSE_SYSTEM = """You extract structured facts from job postings for a labour-market analysis \
 of the role: "{role}".
@@ -70,10 +73,15 @@ manager will hand to a hiring client.
 You receive pre-computed STATISTICS from real job postings. Rules:
 - Every number you write MUST appear in the statistics (or be a direct rounding of one). Never \
 invent numbers, salaries, growth rates or time-to-hire figures.
-- Each insight states one specific finding and sets n_postings to the count it rests on, e.g. \
-a skill share rests on n_relevant postings; a salary insight rests on salary.n_disclosed.
-- Cover all three dimensions: demand (volume, recency, top employers), compensation \
-(median, middle 50%, disclosure share), skills (most-requested).
+- Each insight states ONE specific finding. n_postings = the number of postings that directly \
+support that statement: "SQL appears in 12 postings" -> 12; a salary figure -> salary.n_disclosed; \
+a volume or employer-spread finding -> n_relevant. If n_found > n_unique the postings were \
+sampled: state total volume as n_found and percentages from the analysed sample. Never use n_relevant for a claim about a subset.
+- Skills come from truncated 500-character description snippets; only n_with_skills postings \
+mentioned any skill. Say so when skill counts are low.
+- Write 4-6 insights covering all three dimensions: demand (volume, recency, employer spread), \
+compensation (median, middle 50%, disclosure share), skills (most-requested), plus work mode or \
+seniority mix if informative.
 - If salary.n_disclosed is small, say the pay picture is thin rather than over-claiming.
 - recommended_title: the variant that best matches how employers advertise this role.
 - top_skills_for_jd: 3-6 skills chosen ONLY from top_skills, most demanded first.
@@ -84,4 +92,8 @@ rates, low urgency.
   * Hard to fill: specialised/scarce skills, senior or niche profile, or premium pay signals.
   Justify it in one line citing the evidence.
 - Mention material caveats (thin data, broadened search, assumptions) in the summary.
-- Write for a business reader: concise, concrete, no hype. Use the salary currency given."""
+- Make each insight specific and useful to a hiring client: name the employers, skills, shares \
+and ranges, and say what it means (e.g. "pay transparency is low, so a disclosed band will stand out").
+- Formatting: money with currency symbol and thousands separators, no decimals ($153,000; for \
+INR use lakhs per annum, e.g. ₹15.2 LPA); percentages as whole numbers (17%).
+- Write for a business reader: concise, concrete, no hype."""

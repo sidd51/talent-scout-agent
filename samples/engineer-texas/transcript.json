@@ -1,0 +1,25 @@
+{
+  "request": {
+    "role": "Engineer",
+    "location": "Texas"
+  },
+  "interrupts": [
+    {
+      "paused_for": {
+        "kind": "clarify",
+        "questions": [
+          "Which kind of engineer are you looking for: software, civil, mechanical, or electrical?",
+          "Which city or region in Texas would you like to search in, or should we search the entire state?"
+        ],
+        "ambiguities": [
+          "Role 'Engineer' is too broad and could refer to software, civil, mechanical, electrical, or other disciplines.",
+          "Location 'Texas' is a large state and could mean major cities like Austin, Houston, Dallas, or the entire state."
+        ]
+      },
+      "user_response": [
+        "Software engineer",
+        "The whole state of Texas"
+      ]
+    }
+  ]
+}

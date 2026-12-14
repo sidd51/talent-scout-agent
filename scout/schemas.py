@@ -124,7 +124,8 @@ class CountItem(BaseModel):
 
 class MarketStats(BaseModel):
     n_fetched: int
-    n_unique: int
+    n_found: int = 0          # unique on-title postings found (before sampling cap)
+    n_unique: int             # postings sent to analysis (after cap)
     n_relevant: int
     n_llm_analysed: int
     recency_last_7d_share: float
@@ -135,6 +136,7 @@ class MarketStats(BaseModel):
     n_employers: int
     salary: SalaryStats
     top_skills: list[CountItem]
+    n_with_skills: int = 0
     work_mode: list[CountItem]
     seniority: list[CountItem]
     sample_postings: list[dict]

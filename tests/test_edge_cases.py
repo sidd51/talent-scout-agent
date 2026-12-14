@@ -137,7 +137,7 @@ def test_batch_llm_failure_uses_keyword_fallback(monkeypatch):
     class Broken:
         def __init__(self, s): pass
         def invoke(self, m): raise ValueError("malformed JSON")
-    monkeypatch.setattr(nodes, "structured", Broken)
+    monkeypatch.setattr(nodes, "structured", lambda s, tier="smart": Broken(s))
     out = nodes.analyse_batch({"batch_id": 0, "role": "Data Analyst", "postings": [
         {"id": "1", "title": "Data Analyst", "company": "A", "description": "Need SQL and Power BI"}]})
     assert out["batch_results"][0].postings[0].skills == ["Power BI", "SQL"]
@@ -158,3 +158,25 @@ def test_sqlite_store_persists_preferences(monkeypatch, tmp_path):
     app2 = runner.make_app()                                 # simulates a fresh process
     out = runner.start(app2, runner.new_config("alice"), req)
     assert out["request"].currency == "INR"
+
+
+def test_cap_samples_evenly_not_freshest():
+    from langchain_core.messages import AIMessage, ToolMessage
+    from scout.schemas import SearchPlan
+    raw = [{"id": str(i), "title": "Data Analyst", "company": f"C{i}", "location": "X",
+            "created": f"2026-{i // 28 % 12 + 1:02d}-{i % 28 + 1:02d}"} for i in range(600)]
+    state = {"messages": [AIMessage(content="", tool_calls=[{"name": "search_jobs", "args": {}, "id": "1"}]),
+                          ToolMessage(content="ok", tool_call_id="1", artifact=raw)],
+             "plan": SearchPlan(title_variants=["Data Analyst"], location="", broader_location="",
+                                country_code="in", max_days_old=30, target_postings=300, rationale="")}
+    out = nodes.collect_postings(state)
+    dates = sorted(p["created"] for p in out["postings"])
+    assert out["n_found"] == 600 and len(out["postings"]) == 300
+    assert dates[0][:7] == "2026-01" and dates[-1][:7] == "2026-12"   # spans the whole range
+
+
+def test_posting_urls_have_no_account_identifiers():
+    job = {"id": 1, "title": "x", "redirect_url": "https://www.adzuna.in/details/1?utm_medium=api&utm_source=abc123"}
+    assert jobs_api._slim(job, "in")["url"] == "https://www.adzuna.in/details/1"
+    us = "https://www.adzuna.com/land/ad/9?se=abc&utm_medium=api&utm_source=abc123&v=XYZ"
+    assert jobs_api._clean_url(us) == "https://www.adzuna.com/land/ad/9?se=abc&v=XYZ"

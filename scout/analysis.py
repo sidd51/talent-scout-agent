@@ -187,7 +187,10 @@ def canonical_skill(raw: str) -> Optional[str]:
     for k, v in SKILL_SYNONYMS.items():
         if k.replace(" ", "") == key2:
             return v
-    return raw if raw[:1].isupper() or not raw.isalpha() else raw.title()
+    # Unknown skill: normalise case so "business intelligence" == "Business Intelligence",
+    # while keeping acronyms and mixed-case tokens ("SQL", "dbt", "C++") as written.
+    return " ".join(w if (w.isupper() or not w.isalpha() or not w.islower()) else w.capitalize()
+                    for w in raw.split())
 
 
 def keyword_skills(text: str) -> list[str]:
@@ -221,6 +224,7 @@ def compute_stats(
     batches: list[BatchAnalysis],
     n_fetched: int,
     currency: str,
+    n_found: int = 0,
 ) -> tuple[MarketStats, list[dict]]:
     """Merge batch extractions with raw postings and compute every number in the brief.
 
@@ -248,8 +252,11 @@ def compute_stats(
 
     # Skills: count each canonical skill at most ONCE per posting.
     skill_items: list[str] = []
+    n_with_skills = 0
     for e in extractions:
-        skill_items += sorted({s for s in (canonical_skill(x) for x in e.skills) if s})
+        per_posting = {s for s in (canonical_skill(x) for x in e.skills) if s}
+        n_with_skills += bool(per_posting)
+        skill_items += sorted(per_posting)
 
     employers = [p["company"] for p in relevant if p["company"] and p["company"] != "Unknown"]
     emp_counts = Counter(employers)
@@ -257,6 +264,7 @@ def compute_stats(
 
     stats = MarketStats(
         n_fetched=n_fetched,
+        n_found=max(n_found, len(postings)),
         n_unique=len(postings),
         n_relevant=n,
         n_llm_analysed=sum(len(b.postings) for b in batches),
@@ -268,6 +276,7 @@ def compute_stats(
         n_employers=len(emp_counts),
         salary=salary_stats(relevant, currency),
         top_skills=_counts(skill_items, n, 15),
+        n_with_skills=n_with_skills,
         work_mode=_counts([e.work_mode for e in extractions], n, 4),
         seniority=_counts([e.seniority for e in extractions], n, 5),
         sample_postings=[

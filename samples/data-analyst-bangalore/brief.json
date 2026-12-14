@@ -1,0 +1,377 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "generated_at": "2026-12-14 06:22 UTC",
+  "summary": "The Data Analyst market in Bangalore shows steady activity with 58 relevant postings across 52 employers, though data analysis is based on a sample where only 20 postings mentioned specific skills. Pay transparency is very low with just 4 salary disclosures, meaning any disclosed band will stand out.",
+  "insights": [
+    {
+      "dimension": "demand",
+      "statement": "Demand is spread across 52 employers with Eurofins GSC IT DC leading with 3 postings out of 58 relevant opportunities.",
+      "n_postings": 58,
+      "confidence": "High",
+      "confidence_reason": "based on 58 of 58 postings (>= 30)"
+    },
+    {
+      "dimension": "compensation",
+      "statement": "The pay picture is thin with only 4 disclosures, showing a median salary of ₹15.2 LPA and a middle 50% range between ₹12.4 LPA and ₹16.9 LPA.",
+      "n_postings": 4,
+      "confidence": "Low",
+      "confidence_reason": "only 4 postings (< 10); directional only"
+    },
+    {
+      "dimension": "skills",
+      "statement": "SQL is the most requested skill, appearing in 6 out of the 20 postings that mentioned any skills.",
+      "n_postings": 6,
+      "confidence": "Low",
+      "confidence_reason": "only 6 postings (< 10); directional only"
+    },
+    {
+      "dimension": "skills",
+      "statement": "Business Intelligence is the second most common skill, appearing in 5 out of the 20 postings with skill data.",
+      "n_postings": 5,
+      "confidence": "Low",
+      "confidence_reason": "only 5 postings (< 10); directional only"
+    },
+    {
+      "dimension": "other",
+      "statement": "Senior roles make up 21 out of 58 relevant postings, representing a solid 36% share of the defined seniority mix.",
+      "n_postings": 58,
+      "confidence": "High",
+      "confidence_reason": "based on 58 of 58 postings (>= 30)"
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst",
+    "title_rationale": "Data Analyst is the primary variant used by employers in the region.",
+    "salary_band": {
+      "currency": "INR",
+      "period": "annual",
+      "low": 1237500.0,
+      "mid": 1525000.0,
+      "high": 1687500.0,
+      "basis": "Middle 50% of 4 postings with employer-disclosed pay"
+    },
+    "top_skills": [
+      "SQL",
+      "Business Intelligence",
+      "Python",
+      "Azure",
+      "PySpark",
+      "Power BI"
+    ]
+  },
+  "hiring_outlook": "Competitive",
+  "outlook_reason": "Many recent postings from many different employers are chasing the same profile in Bangalore.",
+  "stats": {
+    "n_fetched": 62,
+    "n_found": 61,
+    "n_unique": 61,
+    "n_relevant": 58,
+    "n_llm_analysed": 61,
+    "recency_last_7d_share": 0.397,
+    "recency_last_30d_share": 1.0,
+    "median_age_days": 9.8,
+    "top_employers": [
+      {
+        "name": "Eurofins GSC IT DC",
+        "count": 3,
+        "share": 0.052
+      },
+      {
+        "name": "Target",
+        "count": 2,
+        "share": 0.034
+      },
+      {
+        "name": "BlackRock",
+        "count": 2,
+        "share": 0.034
+      },
+      {
+        "name": "Smiths Detection",
+        "count": 2,
+        "share": 0.034
+      },
+      {
+        "name": "Euromonitor",
+        "count": 2,
+        "share": 0.034
+      },
+      {
+        "name": "Stryker",
+        "count": 1,
+        "share": 0.017
+      },
+      {
+        "name": "Cisco",
+        "count": 1,
+        "share": 0.017
+      },
+      {
+        "name": "Future Standard",
+        "count": 1,
+        "share": 0.017
+      },
+      {
+        "name": "Stanley Black and Decker",
+        "count": 1,
+        "share": 0.017
+      },
+      {
+        "name": "Labcorp",
+        "count": 1,
+        "share": 0.017
+      }
+    ],
+    "top5_employer_share": 0.19,
+    "n_employers": 52,
+    "salary": {
+      "currency": "INR",
+      "period": "annual",
+      "n_disclosed": 4,
+      "disclosure_share": 0.069,
+      "median": 1525000.0,
+      "p25": 1237500.0,
+      "p75": 1687500.0,
+      "n_hourly_converted": 0,
+      "n_monthly_converted": 0,
+      "n_predicted_excluded": 0,
+      "n_outliers_dropped": 0
+    },
+    "top_skills": [
+      {
+        "name": "SQL",
+        "count": 6,
+        "share": 0.103
+      },
+      {
+        "name": "Business Intelligence",
+        "count": 5,
+        "share": 0.086
+      },
+      {
+        "name": "Python",
+        "count": 3,
+        "share": 0.052
+      },
+      {
+        "name": "Azure",
+        "count": 2,
+        "share": 0.034
+      },
+      {
+        "name": "PySpark",
+        "count": 2,
+        "share": 0.034
+      },
+      {
+        "name": "Power BI",
+        "count": 2,
+        "share": 0.034
+      },
+      {
+        "name": "Data Science",
+        "count": 2,
+        "share": 0.034
+      },
+      {
+        "name": "PL/SQL",
+        "count": 1,
+        "share": 0.017
+      },
+      {
+        "name": "SAS",
+        "count": 1,
+        "share": 0.017
+      },
+      {
+        "name": "AWS",
+        "count": 1,
+        "share": 0.017
+      },
+      {
+        "name": "Salesforce",
+        "count": 1,
+        "share": 0.017
+      },
+      {
+        "name": "GCP",
+        "count": 1,
+        "share": 0.017
+      },
+      {
+        "name": "DAX",
+        "count": 1,
+        "share": 0.017
+      },
+      {
+        "name": "Power Query",
+        "count": 1,
+        "share": 0.017
+      },
+      {
+        "name": "Workday",
+        "count": 1,
+        "share": 0.017
+      }
+    ],
+    "n_with_skills": 20,
+    "work_mode": [
+      {
+        "name": "unknown",
+        "count": 55,
+        "share": 0.948
+      },
+      {
+        "name": "onsite",
+        "count": 2,
+        "share": 0.034
+      },
+      {
+        "name": "hybrid",
+        "count": 1,
+        "share": 0.017
+      }
+    ],
+    "seniority": [
+      {
+        "name": "unknown",
+        "count": 31,
+        "share": 0.534
+      },
+      {
+        "name": "senior",
+        "count": 21,
+        "share": 0.362
+      },
+      {
+        "name": "lead",
+        "count": 3,
+        "share": 0.052
+      },
+      {
+        "name": "mid",
+        "count": 2,
+        "share": 0.034
+      },
+      {
+        "name": "entry",
+        "count": 1,
+        "share": 0.017
+      }
+    ],
+    "sample_postings": [
+      {
+        "title": "Data Analyst",
+        "company": "Target",
+        "location": "Bangalore, Karnataka",
+        "url": "https://www.adzuna.in/details/6002220974"
+      },
+      {
+        "title": "Senior Analyst, EDT Data Operations",
+        "company": "Stryker",
+        "location": "Bangalore, Karnataka",
+        "url": "https://www.adzuna.in/details/6002220781"
+      },
+      {
+        "title": "Data Analyst",
+        "company": "Cisco",
+        "location": "Bangalore, Karnataka",
+        "url": "https://www.adzuna.in/details/6001461608"
+      },
+      {
+        "title": "Senior Analyst/Associate - Data Analyst",
+        "company": "Future Standard",
+        "location": "Bangalore, Karnataka",
+        "url": "https://www.adzuna.in/details/6001429083"
+      },
+      {
+        "title": "Sr. Data Analyst",
+        "company": "Stanley Black and Decker",
+        "location": "Koramangala, Bangalore",
+        "url": "https://www.adzuna.in/details/6000814523"
+      },
+      {
+        "title": "Clinical Data Analyst II",
+        "company": "Labcorp",
+        "location": "Bangalore, Karnataka",
+        "url": "https://www.adzuna.in/details/6000805333"
+      },
+      {
+        "title": "Data Analyst",
+        "company": "Kyndryl",
+        "location": "Bangalore, Karnataka",
+        "url": "https://www.adzuna.in/details/6000805227"
+      },
+      {
+        "title": "Data Analyst",
+        "company": "Insight Global",
+        "location": "Bangalore, Karnataka",
+        "url": "https://www.adzuna.in/details/6000804540"
+      }
+    ]
+  },
+  "run_notes": {
+    "clarifications": [],
+    "plan": {
+      "title_variants": [
+        "Data Analyst",
+        "Data Analytics Specialist",
+        "MIS Analyst"
+      ],
+      "location": "Bangalore",
+      "broader_location": "Karnataka",
+      "country_code": "in",
+      "max_days_old": 30,
+      "target_postings": 150,
+      "rationale": "Searching for exact and synonymous data analyst titles in Bangalore with a state-level fallback to ensure a robust talent market sample."
+    },
+    "searches": [
+      {
+        "attempt": 1,
+        "args": {
+          "country_code": "in",
+          "title": "Data Analyst",
+          "location": "Bangalore",
+          "max_results": 150,
+          "max_days_old": 30
+        },
+        "returned": 61,
+        "result": "Found 61 matching postings for 'Data Analyst' in 'Bangalore' (last 30 days); fetched 61."
+      },
+      {
+        "attempt": 1,
+        "args": {
+          "country_code": "in",
+          "title": "Data Analytics Specialist",
+          "location": "Bangalore",
+          "max_results": 150,
+          "max_days_old": 30
+        },
+        "returned": 1,
+        "result": "Found 1 matching postings for 'Data Analytics Specialist' in 'Bangalore' (last 30 days); fetched 1."
+      },
+      {
+        "attempt": 1,
+        "args": {
+          "max_days_old": 30,
+          "max_results": 150,
+          "title": "MIS Analyst",
+          "location": "Bangalore",
+          "country_code": "in"
+        },
+        "returned": 0,
+        "result": "Found 0 matching postings for 'MIS Analyst' in 'Bangalore' (last 30 days); fetched 0."
+      }
+    ],
+    "fetch_retries_used": 0,
+    "postings_fetched": 62,
+    "postings_analysed": 58,
+    "assumptions": [
+      "Assume India as the country since Bangalore is specified",
+      "Assume all seniority levels for the Data Analyst role"
+    ],
+    "errors": [],
+    "data_source": "Adzuna Jobs API"
+  }
+}

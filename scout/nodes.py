@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from datetime import datetime, timezone
 
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
@@ -244,11 +245,18 @@ def collect_postings(state: ScoutState) -> dict:
     merged = analysis.dedupe(state.get("postings", []) + raw)
     relevant = [p for p in merged if analysis.is_title_relevant(p["title"], tokens)]
     relevant.sort(key=lambda p: p.get("created") or "", reverse=True)  # freshest first
-    relevant = relevant[: config.MAX_POSTINGS]
+    n_found, notes = len(relevant), []
+    if n_found > config.MAX_POSTINGS:
+        # Evenly spaced sample across the date-sorted list, NOT the freshest N: keeping only
+        # the newest postings would inflate the "posted in the last 7 days" share.
+        step = n_found / config.MAX_POSTINGS
+        relevant = [relevant[int(i * step)] for i in range(config.MAX_POSTINGS)]
+        notes.append(f"{n_found} unique on-title postings found; analysed an evenly spaced sample "
+                     f"of {config.MAX_POSTINGS} across the date range (cap for API quota and LLM cost).")
 
     log.info("collect_postings: raw=%d unique+relevant=%d", len(raw), len(relevant))
-    return {"postings": relevant, "n_fetched": state.get("n_fetched", 0) + len(raw),
-            "searches": searches, "errors": errors}
+    return {"postings": relevant, "n_found": n_found, "n_fetched": state.get("n_fetched", 0) + len(raw),
+            "searches": searches, "errors": errors, "assumptions": notes}
 
 
 def route_after_collect(state: ScoutState):
@@ -304,7 +312,7 @@ def analyse_batch(inp: BatchInput) -> dict:
     ]
     ids = {p["id"] for p in postings}
     try:
-        res: BatchAnalysis = structured(BatchAnalysis).invoke([
+        res: BatchAnalysis = structured(BatchAnalysis, tier="fast").invoke([
             SystemMessage(prompts.ANALYSE_SYSTEM.format(role=inp["role"])),
             HumanMessage(json.dumps(payload, ensure_ascii=False)),
         ])
@@ -331,7 +339,7 @@ def compute_stats(state: ScoutState) -> dict:
     currency = CURRENCY_BY_COUNTRY.get(plan.country_code, "UNKNOWN")
     stats, relevant = analysis.compute_stats(
         state.get("postings", []), state.get("batch_results", []),
-        state.get("n_fetched", 0), currency,
+        state.get("n_fetched", 0), currency, n_found=state.get("n_found", 0),
     )
     log.info("compute_stats: relevant=%d salary_n=%d", stats.n_relevant, stats.salary.n_disclosed)
     return {"stats": stats}
@@ -394,8 +402,16 @@ def write_brief(state: ScoutState) -> dict:
     insights = []
     for d in draft.insights[:7]:
         n = max(0, min(d.n_postings, total))
+        # A claim can never rest on more postings than hold evidence for its dimension.
         if d.dimension == "compensation":
-            n = min(n, stats.salary.n_disclosed) if stats.salary.n_disclosed else n
+            n = min(n, stats.salary.n_disclosed)
+        elif d.dimension == "skills":
+            # Evidence for "Java appears in 26 postings" is 26, not the denominator. Models
+            # sometimes report the denominator, so take the count of the strongest skill the
+            # statement actually names.
+            named = [k.count for k in stats.top_skills
+                     if re.search(rf"(?<![\w]){re.escape(k.name.lower())}(?![\w])", d.statement.lower())]
+            n = min(max(named), stats.n_with_skills) if named else min(n, stats.n_with_skills)
         conf, why = analysis.confidence_for(n, total)
         insights.append(Insight(dimension=d.dimension, statement=d.statement, n_postings=n,
                                 confidence=conf, confidence_reason=why))

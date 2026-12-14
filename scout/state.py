@@ -42,6 +42,7 @@ class ScoutState(TypedDict, total=False):
     messages: Annotated[list[AnyMessage], add_messages]  # tool-calling turns (AI tool calls + ToolMessages)
     postings: list[dict]                # deduplicated, title-relevant postings so far
     n_fetched: int                      # raw postings returned by the API (before dedupe)
+    n_found: int                        # unique on-title postings before the sampling cap
     searches: Annotated[list[dict], operator.add]  # log of every API call: query, count, error
     fetch_retries: int                  # how many times we broadened (max 2)
     errors: Annotated[list[str], operator.add]     # non-fatal errors, surfaced in run notes

@@ -50,7 +50,9 @@ def render_markdown(b: MarketBrief) -> str:
         f"- **Lead the JD with:** {', '.join(r.top_skills)}",
         "",
         "## Key numbers",
-        f"- Postings: {s.n_fetched} fetched → {s.n_unique} unique & on-title → **{s.n_relevant} relevant**",
+        f"- Postings: {s.n_fetched} fetched → {s.n_found} unique & on-title"
+        + (f" → {s.n_unique} sampled for analysis" if s.n_unique < s.n_found else "")
+        + f" → **{s.n_relevant} relevant**",
         f"- Recency: {pct(s.recency_last_7d_share)} posted in the last 7 days, {pct(s.recency_last_30d_share)} in the last 30"
         + (f" (median age {s.median_age_days} days)" if s.median_age_days is not None else ""),
         f"- Employers: {s.n_employers} distinct; top 5 account for {pct(s.top5_employer_share)} of postings",
@@ -61,7 +63,8 @@ def render_markdown(b: MarketBrief) -> str:
         "",
     ]
     out += [f"{k}. {e.name} ({e.count})" for k, e in enumerate(s.top_employers[:8], 1)] or ["n/a"]
-    out += ["", "**Most-requested skills** (counted once per posting)", "", "| Skill | Postings | Share |", "|---|---|---|"]
+    out += ["", f"**Most-requested skills** (counted once per posting; {s.n_with_skills} of {s.n_relevant} "
+                "description snippets named at least one skill)", "", "| Skill | Postings | Share |", "|---|---|---|"]
     out += [f"| {k.name} | {k.count} | {pct(k.share)} |" for k in s.top_skills[:12]]
     if s.sample_postings:
         out += ["", "**Sample postings (evidence)**", ""]
